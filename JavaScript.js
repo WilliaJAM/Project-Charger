@@ -165,7 +165,7 @@ selectInputsIdsHemisphereOne.forEach((el) => {
 const putBatteries = document.getElementById('putBatteries')
 putBatteries.addEventListener('click', () => {
     const a = arrayWithObject[parseInt(document.getElementById('hemisphereSelector').value)].class
-    a.setBatteryOne = arrBateries[parseInt(document.getElementById('batteryOne').value)  ] 
+    a.setBatteryOne = arrBateries[parseInt(document.getElementById('batteryOne').value)]
     a.setBatteryTwo = arrBateries[parseInt(document.getElementById('batteryTwo').value)]
 })
 
@@ -231,9 +231,9 @@ Numero 1: En la clase Hemisphere, hacer validación de las baterias si son bater
 Numero 1.1: Cuando cliqueo en las baterias pasan y me da error, hacer validación para que no se ejecute y evite ese error. ✅
 
 Numero 2: Cmabiar la logica completa de los selectores, ya que para un solo cargardor necesito de un monton de elementos
-se podria corregir haciendo un selecto universal. que escoja que hemisferio quiero y que baterias quiero poner.
+se podria corregir haciendo un selecto universal. que escoja que hemisferio quiero y que baterias quiero poner. ✅
 
-Numero 3: Hacer que con un solo par de slot y otro selct seleccione el slot a que quiero apuntar y un solo boton para poner las baterias.
+Numero 3: Un solo boton para poner las baterias.
 
 Numero 4: Validar cuando se agarra una bateria que esta cargando en otro hemisferio, osea hacer que el sistema detecte que una bateria ya se esta usando
 en otro hemisperio u slot (mejor dihco esta ocupada).
