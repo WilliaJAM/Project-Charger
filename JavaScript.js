@@ -131,44 +131,6 @@ const arrBateries = [
     new Battery('PikachuBattery', 4),
 ]
 
-/* Selector de las baterias  (Mejorar estructura para soportar varios slots creados) Que pasaria si hay 3 slot*/
-// const selectInputsIdsHemisphereOne = [
-//     'selectBatteryOneHemisphereOne',
-//     'selectBatteryTwoHemisphereOne',
-//     'selectBatteryOneHemisphereTwo',
-//     'selectBatteryTwoHemisphereTwo'
-// ]
-
-//Mejorar renderizado de opciones de los selects
-selectInputsIdsHemisphereOne.forEach((el) => {
-    const select = document.getElementById(el)
-    arrBateries.forEach((a) => {
-        const option = document.createElement('option')
-        option.textContent = a.nameBattery
-        option.value = arrBateries.indexOf(a)
-        select.appendChild(option)
-    })
-})
-
-
-//Poner las baterias en el hemisferio uno (Yo creo que esta bien asi ya que un boton apuntara a un unico slot)
-// const putBatteriesHemisphereOne = document.getElementById('putBatteriesHemisphereOne')
-// putBatteriesHemisphereOne.addEventListener('click', () => {
-//     hemisphereOne.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)]
-//     // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
-//     hemisphereOne.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)]
-//     // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
-// })
-
-
-// const putBatteriesHemisphereTwo = document.getElementById('putBatteriesHemisphereTwo')
-
-// putBatteriesHemisphereTwo.addEventListener('click', () => {
-//     hemisphereTwo.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereTwo').value)]
-//     // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
-//     hemisphereTwo.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereTwo').value)]
-//     // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
-// })
 
 let arrayWithObject = [
     {
@@ -180,6 +142,40 @@ let arrayWithObject = [
         'buttons': ['batteryOneHemisphereTwo', 'batteryTwoHemisphereTwo'] //Validar que los id siguan la misma nomneclatura.
     },
 ]//Validar si ya se creo o existe el hemisferio creado con sus eventos.
+
+
+/* Selector de las baterias  (Mejorar estructura para soportar varios slots creados) Que pasaria si hay 3 slot*/
+const selectInputsIdsHemisphereOne = [
+    'batteryOne',
+    'batteryTwo',
+]
+
+
+//Mejorar renderizado de opciones de los selects
+selectInputsIdsHemisphereOne.forEach((el) => {
+    const select = document.getElementById(el)
+    arrBateries.forEach((a, i) => {
+        const option = document.createElement('option')
+        option.textContent = a.nameBattery
+        option.value = i
+        select.appendChild(option)
+    })
+})
+
+const putBatteries = document.getElementById('putBatteries')
+putBatteries.addEventListener('click', () => {
+    const a = arrayWithObject[parseInt(document.getElementById('hemisphereSelector').value)].class
+    a.setBatteryOne = arrBateries[parseInt(document.getElementById('batteryOne').value)  ] 
+    a.setBatteryTwo = arrBateries[parseInt(document.getElementById('batteryTwo').value)]
+})
+
+const hemisphereSelector = document.getElementById('hemisphereSelector')
+arrayWithObject.forEach((el, i) => {
+    const op = document.createElement('option')
+    op.value = i
+    op.textContent = el.class.getNameHemisphere
+    hemisphereSelector.appendChild(op)
+});
 
 
 //Se encarga de establecer el evento para cargar las baetrias
