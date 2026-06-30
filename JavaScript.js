@@ -247,6 +247,8 @@ logica para el hemisferio.
 
 Numero 8: Restructurar logica para desconectar la bateria para desocupar el slot. (La actual no nos sirve)
 
+Numero 9: Hacerotra clase que almacene los hemisferios y los botones ya que no hay algo automatico para generar lo botones ya que obligo al dev a crearlos.
+
 Nota: Cuando terminemos de crear todas las funcionalidades debemos observar para optimizar el codigo, pero por lo pronto enfoquemonos en crear lo pendiente y
 por ultimo optimizamos.
 
