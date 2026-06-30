@@ -132,12 +132,12 @@ const arrBateries = [
 ]
 
 /* Selector de las baterias  (Mejorar estructura para soportar varios slots creados) Que pasaria si hay 3 slot*/
-const selectInputsIdsHemisphereOne = [
-    'selectBatteryOneHemisphereOne',
-    'selectBatteryTwoHemisphereOne',
-    'selectBatteryOneHemisphereTwo',
-    'selectBatteryTwoHemisphereTwo'
-]
+// const selectInputsIdsHemisphereOne = [
+//     'selectBatteryOneHemisphereOne',
+//     'selectBatteryTwoHemisphereOne',
+//     'selectBatteryOneHemisphereTwo',
+//     'selectBatteryTwoHemisphereTwo'
+// ]
 
 //Mejorar renderizado de opciones de los selects
 selectInputsIdsHemisphereOne.forEach((el) => {
@@ -152,23 +152,23 @@ selectInputsIdsHemisphereOne.forEach((el) => {
 
 
 //Poner las baterias en el hemisferio uno (Yo creo que esta bien asi ya que un boton apuntara a un unico slot)
-const putBatteriesHemisphereOne = document.getElementById('putBatteriesHemisphereOne')
-putBatteriesHemisphereOne.addEventListener('click', () => {
-    hemisphereOne.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)]
-    // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
-    hemisphereOne.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)]
-    // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
-})
+// const putBatteriesHemisphereOne = document.getElementById('putBatteriesHemisphereOne')
+// putBatteriesHemisphereOne.addEventListener('click', () => {
+//     hemisphereOne.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)]
+//     // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
+//     hemisphereOne.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)]
+//     // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
+// })
 
 
-const putBatteriesHemisphereTwo = document.getElementById('putBatteriesHemisphereTwo')
+// const putBatteriesHemisphereTwo = document.getElementById('putBatteriesHemisphereTwo')
 
-putBatteriesHemisphereTwo.addEventListener('click', () => {
-    hemisphereTwo.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereTwo').value)]
-    // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
-    hemisphereTwo.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereTwo').value)]
-    // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
-})
+// putBatteriesHemisphereTwo.addEventListener('click', () => {
+//     hemisphereTwo.setBatteryOne = arrBateries[parseInt(document.getElementById('selectBatteryOneHemisphereTwo').value)]
+//     // parseInt(document.getElementById('selectBatteryOneHemisphereOne').value)
+//     hemisphereTwo.setBatteryTwo = arrBateries[parseInt(document.getElementById('selectBatteryTwoHemisphereTwo').value)]
+//     // parseInt(document.getElementById('selectBatteryTwoHemisphereOne').value)
+// })
 
 let arrayWithObject = [
     {
