@@ -111,13 +111,37 @@ class Hemisphere {
         }
     }
 }
+class Charger{
+    #hemisphereOne
+    #hemisphereTwo
+    #name
+    constructor(nameCharger){
+        this.#name = nameCharger
+        this.#hemisphereOne = new Hemisphere('hemisphereOne')
+        this.#hemisphereTwo = new Hemisphere('hemisphereTwo')//Validar que la nomneclatura contenga hemisphere (opcional)
+    }
 
-//Va ser obligatorio crea una clase llamada 
+    get getHemisphere(){
+        return {
+            hemisphereOne : this.#hemisphereOne,
+            hemisphereTwo : this.#hemisphereTwo
+        }
+    }
+
+    get getHemisphereOne(){
+        return this.#hemisphereOne
+    }
+
+    get getHemisphereTwo(){
+        return this.#hemisphereTwo
+    }
+
+}
 
 //Hemisferio 1
 const hemisphereOne = new Hemisphere('hemisphereOne')
 //Hemisferio 2
-const hemisphereTwo = new Hemisphere('hemisphereTwo')//Validar que la nomneclatura contenga hemisphere (opcional)
+const hemisphereTwo = new Hemisphere('hemisphereTwo')
 
 
 //Validar cuando se agarra una bateria que esta cargando en otro hemisferio
@@ -134,12 +158,8 @@ const arrBateries = [
 
 let arrayWithObject = [
     {
-        'class': hemisphereOne,
-        'buttons': ['batteryOneHemisphereOne', 'batteryTwoHemisphereOne']
-    },
-    {
-        'class': hemisphereTwo,
-        'buttons': ['batteryOneHemisphereTwo', 'batteryTwoHemisphereTwo'] //Validar que los id siguan la misma nomneclatura.
+        'class': new Charger('XD Chager F1'),
+        'buttons': 0
     },
 ]//Validar si ya se creo o existe el hemisferio creado con sus eventos.
 
@@ -253,3 +273,14 @@ Nota: Cuando terminemos de crear todas las funcionalidades debemos observar para
 por ultimo optimizamos.
 
 */
+
+
+const charger =  new Charger('NaN')
+//Preparar las baterias par cargarlas
+charger.getHemisphereOne.setBatteryOne = arrBateries[3]
+charger.getHemisphereOne.setBatteryTwo = arrBateries[1]
+
+
+//Cargar baterias
+charger.getHemisphereOne.connectBatteryOne() //Falta un metodo par adesconectar las baterias
+charger.getHemisphereOne.connectBatteryTwo()
