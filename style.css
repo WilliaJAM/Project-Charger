@@ -1,0 +1,68 @@
+#container {
+    border-radius: 10px;
+    background-color: rgb(115, 108, 108);
+    box-sizing: border-box;
+
+
+    height: 300px;
+    width: 300px;
+    padding: 10px;
+}
+
+.hemispheres {
+    background-color: rgb(60, 58, 58);
+    border-radius: 10px;
+
+    width: 150px;
+    height: 190px;
+
+
+
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    box-sizing: border-box;
+    margin: 10px 5px;
+    padding: 7px;
+}
+
+.indicator {
+    background-color: rgb(58, 58, 167);
+    border-radius: 100%;
+
+    width: 40px;
+    height: 40px;
+    margin: 0px 50px;
+
+}
+
+#indicators {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    justify-content: space-between;
+}
+
+#battery_slots {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+
+.hemispheres>button {
+    width: 54px;
+    border-radius: 10px;
+    border: none;
+}
+
+
+
+.batteryConected{
+    background-color: rgb(8, 215, 8);
+}
+
+.batteryDisconected{
+    background-color: red;
+}
