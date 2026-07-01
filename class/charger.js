@@ -1,30 +1,41 @@
 import { Hemisphere } from "./hemisphere.js"
 
-class Charger{
+class Charger {
     #hemisphereOne
     #hemisphereTwo
     #name
-    constructor(nameCharger){
+    constructor(nameCharger) {
         this.#name = nameCharger
         this.#hemisphereOne = new Hemisphere('hemisphereOne')
         this.#hemisphereTwo = new Hemisphere('hemisphereTwo')//Validar que la nomneclatura contenga hemisphere (opcional)
     }
 
-    get getHemisphere(){
+    //Getters Methods
+    get getHemisphere() {
         return {
-            hemisphereOne : this.#hemisphereOne,
-            hemisphereTwo : this.#hemisphereTwo
+            hemisphereOne: this.#hemisphereOne,
+            hemisphereTwo: this.#hemisphereTwo
         }
     }
 
-    get getHemisphereOne(){
+    get getHemisphereOne() {
         return this.#hemisphereOne
     }
 
-    get getHemisphereTwo(){
+    get getHemisphereTwo() {
         return this.#hemisphereTwo
     }
 
+    //Methods
+    plugItIn(){
+        const a = [
+            this.#hemisphereOne,
+            this.#hemisphereTwo
+        ]
+        a.forEach((el)=>{
+            el.electricityLine()
+        })
+    }
 }
 
-export {Charger}
+export { Charger }
