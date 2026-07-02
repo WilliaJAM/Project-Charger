@@ -55,32 +55,6 @@ arrayWithObject.forEach((el, i) => {
     hemisphereSelector.appendChild(op)
 });
 
-
-
-//Tareas pendientes
-/*
-Numero 1: En la clase Hemisphere, hacer validación de las baterias si son baterias o si son objetos validos (). ✅
-Numero 1.1: Cuando cliqueo en las baterias pasan y me da error, hacer validación para que no se ejecute y evite ese error. ✅
-
-Numero 2: Cmabiar la logica completa de los selectores, ya que para un solo cargardor necesito de un monton de elementos
-se podria corregir haciendo un selecto universal. que escoja que hemisferio quiero y que baterias quiero poner. ✅
-
-Numero 3: Un solo boton para poner las baterias.
-
-Numero 4: Validar cuando se agarra una bateria que esta cargando en otro hemisferio, osea hacer que el sistema detecte que una bateria ya se esta usando
-en otro hemisperio u slot (mejor dihco esta ocupada).
-
-Numero 5: Crear clase cargador para lamacenar los dos hemisferios. ✅
-
-Numero 6: Hacer la logica para descargar las baterias.
-
-Numero 7: Restructurar logica para desconectar la bateria para desocupar el slot. (La actual no nos sirve)
-
-Nota: Cuando terminemos de crear todas las funcionalidades debemos observar para optimizar el codigo, pero por lo pronto enfoquemonos en crear lo pendiente y
-por ultimo optimizamos.
-*/
-
-
 const charger =  new Charger('NaN')
 //Preparar las baterias par cargarlas
 charger.getHemisphereOne.setBatteryOne = arrBateries[3]
