@@ -6,46 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cargador de baterias</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./font/font.css">
 </head>
 
 <body>
-    <div id="container">
+    <h1>Cargador de baterias</h1>
+    <div id="charger">
         <div id="indicators">
-            <div class="indicator">
-
-            </div>
-            <div class="indicator">
-
-            </div>
+            <div class="indicator"></div>
+            <div class="indicator"></div>
         </div>
-        <div id="battery_slots">
-            <div class="hemispheres">
-                <button id="batteryOneHemisphereOne">?</button>
-                <button id="batteryTwoHemisphereOne">?</button>
+        <div id="hemispheres">
+            <div class="hemisphere">
+                <div class="slots shadow">
+
+                </div>
+                <div class="slots shadow">
+                    
+                </div>
             </div>
-            <div class="hemispheres">
-                <button id="batteryOneHemisphereTwo">?</button>
-                <button id="batteryTwoHemisphereTwo">?</button>
+            <div class="hemisphere">
+                <div class="slots shadow">
+
+                </div>
+                <div class="slots shadow">
+                    
+                </div>
             </div>
         </div>
     </div>
-    <!-- Selector de baterias V.1 -->
-
-    <div>
-        <h2>Baterias</h2>
-
-        <label for="batteryOne">Bateria Uno</label>
-        <select name="batteryOne" id="batteryOne"></select>
-
-        <label for="batteryTwo">Bateria Dos</label>
-        <select name="batteryTwo" id="batteryTwo"></select>
-
-        <label for="hemisphereSelector">Hemisferio</label>
-        <select name="hemisphereSelector" id="hemisphereSelector"></select>
-
-        <button id="putBatteries">Poner baterias</button>
-    </div>
-
 </body>
 <script type="module" src="./JavaScript.js"></script>
 
