@@ -1,5 +1,6 @@
 body {
     font-family: 'Pixelfy-Sans';
+    background-color: rgb(197,159,108);
 }
 
 h1 {
@@ -7,11 +8,11 @@ h1 {
 }
 
 #charger {
-    background-color: rgb(85, 85, 87);
+    background-color: rgb(229, 229, 229);
     width: 400px;
     height: 420px;
     border-radius: 10px;
-    box-shadow: 5px 5px 10px;
+    box-shadow: inset -5px -5px 3px rgb(196, 194, 194);
     margin: 0px auto;
 
     display: flex;
@@ -33,7 +34,8 @@ h1 {
     justify-content: center;
     align-items: center;
 
-    background-color: black;
+    background-color: rgb(229, 229, 229);
+    box-shadow: inset -3px -3px 3px rgb(216, 216, 216);
 }
 
 #hemispheres {
@@ -61,19 +63,20 @@ h1 {
     flex-direction: row;
     justify-content: center;
     align-items: center;
+
 }
 
 .slots {
     width: 40%;
     height: 80%;
-    background-color: blue;
+    background-color: rgb(209, 207, 207);
     margin: 5px;
     border-radius: 10px;
 
 }
 
 .shadow {
-    box-shadow: inset 5px 5px 5px;
+    box-shadow: inset 4px 4px 4px rgba(0, 0, 0, 0.286);
 }
 
 .indicator {
