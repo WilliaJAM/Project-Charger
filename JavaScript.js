@@ -11,57 +11,36 @@ const arrBateries = [
     new Battery('Duracell', 3),
     new Battery('XDBattery', 0),
     new Battery('PikachuBattery', 4),
-]
+];
 
+const selectorBateries = [
+    'selectorSlotOne',
+    'selectorSlotTwo'
+];
 
-let arrayWithObject = [
-    {
-        'class': new Charger('XD Chager F1'),
-        'buttons': 0
-    },
-]//Validar si ya se creo o existe el hemisferio creado con sus eventos.
+selectorBateries.forEach((el) => {
+    const select = document.getElementById(el);
+    arrBateries.forEach((b, i) => {
+        const op = document.createElement('option');
 
+        op.textContent = b.getBatteryName;
+        op.value = i;
 
-/* Selector de las baterias  (Mejorar estructura para soportar varios slots creados) Que pasaria si hay 3 slot*/
-const selectInputsIdsHemisphereOne = [
-    'batteryOne',
-    'batteryTwo',
-]
-
-
-//Mejorar renderizado de opciones de los selects
-selectInputsIdsHemisphereOne.forEach((el) => {
-    const select = document.getElementById(el)
-    arrBateries.forEach((a, i) => {
-        const option = document.createElement('option')
-        option.textContent = a.nameBattery
-        option.value = i
-        select.appendChild(option)
+        select.appendChild(op)
     })
-})
-
-const putBatteries = document.getElementById('putBatteries')
-putBatteries.addEventListener('click', () => {
-    const a = arrayWithObject[parseInt(document.getElementById('hemisphereSelector').value)].class
-    a.setBatteryOne = arrBateries[parseInt(document.getElementById('batteryOne').value)]
-    a.setBatteryTwo = arrBateries[parseInt(document.getElementById('batteryTwo').value)]
-})
-
-const hemisphereSelector = document.getElementById('hemisphereSelector')
-arrayWithObject.forEach((el, i) => {
-    const op = document.createElement('option')
-    op.value = i
-    op.textContent = el.class.getNameHemisphere
-    hemisphereSelector.appendChild(op)
 });
 
-const charger =  new Charger('NaN')
-//Preparar las baterias par cargarlas
-charger.getHemisphereOne.setBatteryOne = arrBateries[3]
-charger.getHemisphereOne.setBatteryTwo = arrBateries[1]
+const zapdosCharger = new Charger('Zapdos Charger')
+const slectorHemisphere = document.getElementById('hemisphere')
 
+for (const key in zapdosCharger.getHemisphere) {
+    if (!Object.hasOwn(zapdosCharger.getHemisphere, key)) continue;
 
-//Cargar baterias
-charger.plugItIn()
+    const element = zapdosCharger.getHemisphere[key];
+    const op = document.createElement('option')
+    op.textContent = element.getNameHemisphere
+    op.value = key
 
+    slectorHemisphere.appendChild(op)
+}
 
