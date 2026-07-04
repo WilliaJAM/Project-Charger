@@ -17,7 +17,12 @@ class Battery {
     }
 
     discharge() {
-        this.#charge = this.#charge - this.#charge
+        if (this.#charge == 0) {
+            console.warn('Bateria descargada.')
+        } else {
+            console.log(this.#charge);
+            this.#charge = this.#charge - this.#charge
+        }
     }
 
     get getLevelBattery() {
@@ -26,9 +31,9 @@ class Battery {
     get getlevelBatteryLimit() {
         return this.#levelBatteryLimit
     }
-    get getBatteryName(){
+    get getBatteryName() {
         return this.#nameBattery
     }
 }
 
-export {Battery}
+export { Battery }

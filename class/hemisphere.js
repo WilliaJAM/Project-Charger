@@ -77,7 +77,7 @@ class Hemisphere {
     //Hacer validación para recibir una bateria y no cualquier cosa
     set setBatteryOne(battery) {
         if(this.#batteryOne != null){
-            throw new Error('Ya ahy una bateria conectada')
+            console.warn('Ya hay una bateria conectada en el slot #1, desconectala!')
         }else{
             if (battery instanceof Battery) {
             this.#batteryOne = battery
@@ -90,7 +90,7 @@ class Hemisphere {
 
     set setBatteryTwo(battery) {
         if(this.#batteryTwo != null){
-            throw new Error('Ya hay una bateria conectada')
+            console.warn('Ya hay una bateria conectada en el slot #2, desconectala!')
         }else{
             if (battery instanceof Battery) {
             this.#batteryTwo = battery

@@ -11,10 +11,10 @@ class Charger {
     }
 
     //Getters Methods
-    get getHemisphere() {
+    get getHemispheres() {
         return {
-            hemisphereOne: this.#hemisphereOne,
-            hemisphereTwo: this.#hemisphereTwo
+            'hemisphereOne': this.#hemisphereOne,
+            'hemisphereTwo': this.#hemisphereTwo
         }
     }
 
@@ -27,12 +27,12 @@ class Charger {
     }
 
     //Methods
-    plugItIn(){
+    plugItIn() {
         const a = [
             this.#hemisphereOne,
             this.#hemisphereTwo
         ]
-        a.forEach((el)=>{
+        a.forEach((el) => {
             el.electricityLine()
         })
     }
