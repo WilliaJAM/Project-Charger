@@ -3,11 +3,18 @@ class Battery {
     //La propiedad que limita la bateria a cargar no se puede modificar
     #levelBatteryLimit
     #nameBattery
+    static #id = 0
+    #id_battery
     constructor(nameBattery, levelBattery) {
         this.#nameBattery = nameBattery
         this.#charge = levelBattery
+        this.#id_battery = Battery.#idGenerator()
         this.#levelBatteryLimit = 5
         this.porcentage = 0
+    }
+
+    static #idGenerator() {
+        return Battery.#id += 1;
     }
 
     electricity() {
@@ -33,6 +40,9 @@ class Battery {
     }
     get getBatteryName() {
         return this.#nameBattery
+    }
+    get getId() {
+        return this.#id_battery
     }
 }
 

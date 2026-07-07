@@ -7,7 +7,7 @@ import { Charger } from "./class/charger.js"
 const arrBateries = [
     {
         'battery': new Battery('VATRA', 1),
-        'usage': false
+        'usage': false,
     },
     {
         'battery': new Battery('VATRA', 1),
@@ -79,24 +79,44 @@ keysHemisphere.forEach((el, i) => {
 /* Trae el boton para insertar baterias */
 const putTheBatteries = document.getElementById('putTheBatteries');
 
+//Controla la introduccón de las baterias
 putTheBatteries.addEventListener('click', () => {
 
     const indexValueOne = parseInt(document.getElementById(selectorBateries[0]).value)
     const indexValueTwo = parseInt(document.getElementById(selectorBateries[1]).value)
 
-    if (arrBateries[indexValueOne].usage && arrBateries[indexValueTwo].usage) {
-        alert('Desconecta las baterias.')
-    } else {
-        const batteryOne = arrBateries[indexValueOne].battery;
-        const batteryTwo = arrBateries[indexValueTwo].battery;
-        const hemisphere = zapdosCharger.getHemispheres[selectorHemisphere.value];
+    const batteryOne = arrBateries[indexValueOne];
+    const batteryTwo = arrBateries[indexValueTwo];
 
-        /* Ver como mejoro lo de la clase ya que no me parece muy limpio usar las keys que me arroja charger como clases */
+    const hemisphere = zapdosCharger.getHemispheres[selectorHemisphere.value];
+
+    if (indexValueOne == indexValueTwo) {
+        alert('Estas ocupando la misma bateria.');
+        return
+    };
+
+    if (batteryOne.usage && batteryTwo.usage) {
+        alert('Ambas baterias estan ocupadas.');
+        return
+    };
+
+    if (batteryOne.usage) {
+        alert(`La bateria número #1 con el nombre: ${batteryOne.battery.getBatteryName}, está siendo ocupada en otro hemisferio.`)
+        return
+    };
+
+    if (batteryTwo.usage) {
+        alert(`La bateria número #2 con el nombre: ${batteryTwo.battery.getBatteryName}, está siendo ocupada en otro hemisferio.`)
+        return
+    }
+
+    if (!(hemisphere.getconnectedBateries['conectedSlotOne'] && hemisphere.getconnectedBateries['conectedSlotTwo'])) {
+
         const selectedHemisphere = document.querySelectorAll('.' + selectorHemisphere.value);
 
         //Establecemos las batarias en su ubicación
-        hemisphere.setBatteryOne = batteryOne;
-        hemisphere.setBatteryTwo = batteryTwo;
+        hemisphere.setBatteryOne = batteryOne.battery;
+        hemisphere.setBatteryTwo = batteryTwo.battery;
 
         //Restablece la clase en su estado inicial
         const className = selectorHemisphere.value + ' slots conected'
@@ -105,8 +125,11 @@ putTheBatteries.addEventListener('click', () => {
         selectedHemisphere[0].className = className
         selectedHemisphere[1].className = className
 
-        arrBateries[indexValueOne].usage = true
-        arrBateries[indexValueTwo].usage = true
+        batteryOne.usage = true
+        batteryTwo.usage = true
+        return
+    } else {
+        alert('Este hemisferios ya esta ocupado.')
     }
 });
 
@@ -118,21 +141,45 @@ disconnectTheBatteries.addEventListener('click', () => {
     const indexValueOne = parseInt(document.getElementById(selectorBateries[0]).value)
     const indexValueTwo = parseInt(document.getElementById(selectorBateries[1]).value)
 
-    if (arrBateries[indexValueOne].usage && arrBateries[indexValueTwo].usage) {
-        const a = zapdosCharger.getHemispheres[selectorHemisphere.value];
-        const selectedHemisphere = document.querySelectorAll('.' + selectorHemisphere.value);
+    const batteryOne = arrBateries[indexValueOne]
+    const batteryTwo = arrBateries[indexValueTwo]
 
-        const className = selectorHemisphere.value + ' slots shadow'
+
+    const hemisphere = zapdosCharger.getHemispheres[selectorHemisphere.value];
+    const selectedHemisphere = document.querySelectorAll('.' + selectorHemisphere.value);
+
+    const className = selectorHemisphere.value + ' slots shadow';
+
+    if (indexValueOne == indexValueTwo) {
+        alert('Estas ocupando la misma bateria.');
+        return
+    };
+
+    //Valida si ambas estan conectadas.
+
+    if (hemisphere.getconnectedBateries['conectedSlotOne'] && hemisphere.getconnectedBateries['conectedSlotTwo']) {
+        //Muestra la desconexción de forma visual
         selectedHemisphere[0].className = className
         selectedHemisphere[1].className = className
 
-        arrBateries[indexValueOne].usage = false
-        arrBateries[indexValueTwo].usage = false
+        for (const key in hemisphere.getBatteries) {
+            if (!Object.hasOwn(hemisphere.getBatteries, key)) continue;
 
-        a.disconnectTheBatteryOne();
-        a.disconnectTheBatteryTwo();
+            const element = hemisphere.getBatteries[key];
+
+            console.log(element.getId);
+
+            arrBateries.find((el) => {
+                return el.battery.getId === element.getId
+            }).usage = false
+
+        }
+        //Desconexción con el hemisferio
+        hemisphere.disconnectTheBatteryOne();
+        hemisphere.disconnectTheBatteryTwo();
+        return
     } else {
-        alert('Estas baterias estan disponibles para usar.')
+        alert('Este hemisferio esta vacio.')
     }
 });
 
@@ -155,5 +202,4 @@ dischargeBatteries.addEventListener('click', () => {
         batteryOne.discharge()
         batteryTwo.discharge()
     }
-
 });

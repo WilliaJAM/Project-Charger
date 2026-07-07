@@ -73,6 +73,13 @@ class Hemisphere {
         }
     }
 
+    get getBatteries(){
+        return {
+            'batteryOne' : this.#batteryOne,
+            'batteryTwo' : this.#batteryTwo
+        }
+    }
+
     //Setters methods
     //Hacer validación para recibir una bateria y no cualquier cosa
     set setBatteryOne(battery) {
