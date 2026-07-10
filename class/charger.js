@@ -4,10 +4,12 @@ class Charger {
     #hemisphereOne
     #hemisphereTwo
     #name
+    #conected
     constructor(nameCharger) {
         this.#name = nameCharger
         this.#hemisphereOne = new Hemisphere('hemisphereOne')
         this.#hemisphereTwo = new Hemisphere('hemisphereTwo')//Validar que la nomneclatura contenga hemisphere (opcional)
+        this.#conected = false
     }
 
     //Getters Methods

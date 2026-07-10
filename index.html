@@ -13,8 +13,8 @@
     <h1>Cargador de baterias</h1>
     <div id="charger">
         <div id="indicators">
-            <div class="indicator"></div>
-            <div class="indicator"></div>
+            <div class="indicator off"></div>
+            <div class="indicator off"></div>
         </div>
         <div id="hemispheres">
             <div class="hemisphere">
@@ -36,19 +36,35 @@
         </div>
     </div>
 
-    <h2>Introducir baterias</h2>
-    <label for="selectorSlotOne">Ranura #1</label>
-    <select name="selectorSlotOne" id="selectorSlotOne"></select>
-    <label for="selectorSlotTwo">Ranura #2</label>
-    <select name="selectorSlotTwo" id="selectorSlotTwo"></select>
-    <label for="hemisphere">Hemisferio</label>
-    <select name="hemisphere" id="hemisphere">
-    </select>
+    <h2>Interaciones con el sisema</h2>
+    <div>
+        <h3>Esciiger baterias</h3>
+        <label for="selectorSlotOne">Ranura #1</label>
+        <select name="selectorSlotOne" id="selectorSlotOne"></select>
+        <label for="selectorSlotTwo">Ranura #2</label>
+        <select name="selectorSlotTwo" id="selectorSlotTwo"></select>
+    </div>
 
-    <button id="putTheBatteries">Introducir Baterias</button>
-    <button id="disconnectTheBatteries">Desconectar Baterias</button>
-    <button id="plugInTheCharger">Conectar Cargador</button>
-    <button id="dischargeBatteries">Descargar baterias</button>
+    <div>
+        <h3>Hemisferio</h3>
+        <label for="hemisphere">Hemisferio</label>
+        <select name="hemisphere" id="hemisphere">
+        </select>
+    </div>
+
+    <div>
+        <h3>Acciones del usuario</h3><button id="putTheBatteries">Introducir Baterias</button>
+        <button id="disconnectTheBatteries">Desconectar Baterias</button>
+        <button id="dischargeBatteries">Descargar baterias</button>
+
+    </div>
+
+    <div>
+        <h3>Acciones con el cargador</h3>
+        <button id="plugInTheCharger">Conectar Cargador</button>
+    </div>
+
+
 
 </body>
 <script type="module" src="./script.js"></script>

@@ -1,5 +1,5 @@
 body {
-    font-family: 'Pixelfy-Sans';
+    font-family: 'Roboto';
     background-color: rgb(197,159,108);
 }
 
@@ -86,6 +86,16 @@ h1 {
     margin: 65px;
     border-radius: 100%;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
+}
+/* Incios para mostrar el estado del indicador*/
+.on{
+    background-color: green;
+    box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
+}
+
+.off{
+    background-color: red;
+    box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.556);
 }
 
 .conected{
