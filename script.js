@@ -127,6 +127,9 @@ putTheBatteries.addEventListener('click', () => {
 
         batteryOne.usage = true
         batteryTwo.usage = true
+
+        zapdosCharger.electricCurrentFlow()
+
         return
     } else {
         alert('Este hemisferios ya esta ocupado.')
@@ -185,7 +188,15 @@ disconnectTheBatteries.addEventListener('click', () => {
 
 const plugInTheCharger = document.getElementById('plugInTheCharger');
 plugInTheCharger.addEventListener('click', () => {
-    zapdosCharger.plugItIn();
+    //Primero establecemos el valor simulando la conexión.
+    zapdosCharger.conectTheCharger();
+    zapdosCharger.electricCurrentFlow();
+})
+
+const unplugTheCharger = document.getElementById('unplugTheCharger');
+unplugTheCharger.addEventListener('click', () => {
+    //Primero establecemos el valor simulando la conexión.
+    zapdosCharger.disconectTheCharger();
 })
 
 const dischargeBatteries = document.getElementById('dischargeBatteries')
