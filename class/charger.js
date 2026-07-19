@@ -28,15 +28,38 @@ class Charger {
         return this.#hemisphereTwo
     }
 
+    conectTheCharger() {
+        if (this.#conected) {
+            throw new Error('Ya esta conectada.')
+        }
+        this.#conected = true
+        console.log('Conectado');
+    }
+
+    disconectTheCharger() {
+        if (!this.#conected) {
+            throw new Error('Ya esta desconectada.')
+        }
+
+        this.#conected = false
+        console.log('Desconectado.');
+    }
+
+
     //Methods
-    plugItIn() {
+    electricCurrentFlow() {
+        if (!this.#conected) {
+            throw new Error('No esta conectado el cargador.')
+        }
+
         const a = [
             this.#hemisphereOne,
             this.#hemisphereTwo
-        ]
+        ];
+
         a.forEach((el) => {
             el.electricityLine()
-        })
+        });
     }
 }
 
