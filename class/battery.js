@@ -27,8 +27,8 @@ class Battery {
         if (this.#charge == 0) {
             console.warn('Bateria descargada.')
         } else {
+            this.#charge = 0
             console.log(this.#charge);
-            this.#charge = this.#charge - this.#charge
         }
     }
 

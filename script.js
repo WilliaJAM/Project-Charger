@@ -201,16 +201,15 @@ unplugTheCharger.addEventListener('click', () => {
 
 const dischargeBatteries = document.getElementById('dischargeBatteries')
 dischargeBatteries.addEventListener('click', () => {
-    const indexValueOne = parseInt(document.getElementById(selectorBateries[0]).value);
-    const indexValueTwo = parseInt(document.getElementById(selectorBateries[1]).value);
+    for (const element of arrBateries) {
+        if (element.usage) {
+            continue
+        }
 
-    if (arrBateries[indexValueOne].usage && arrBateries[indexValueTwo].usage) {
-        alert('Antes debes desconectar las baterias, si las quieres descargar XD.')
-    } else {
-        const batteryOne = arrBateries[indexValueOne].battery;
-        const batteryTwo = arrBateries[indexValueTwo].battery;
+        if (element.battery.getLevelBattery === 0) {
+            continue
+        }
 
-        batteryOne.discharge()
-        batteryTwo.discharge()
+        element.battery.discharge()
     }
 });
