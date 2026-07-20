@@ -213,3 +213,42 @@ dischargeBatteries.addEventListener('click', () => {
         element.battery.discharge()
     }
 });
+
+
+// Pinta las baterias en la interfaz
+
+const batteries = document.getElementById('batteries');
+
+arrBateries.forEach((el) => {
+
+    const prop = el.battery.getInfo
+
+    const div = document.createElement('div');
+
+    const name = document.createElement('span');
+    name.textContent = `Nombre de la bateria: ${prop.name}`
+
+    const id_battery = document.createElement('span');
+    id_battery.textContent = `Identificador: ${prop.id_battery}`
+
+    const limit = document.createElement('span');
+    limit.textContent = `Limite de bateria: ${prop.limit}`
+
+    const level = document.createElement('span');
+    level.textContent = `Nivel actual de la bateria: ${prop.level}`
+
+    const porcentage = document.createElement('span');
+    porcentage.textContent = `Porcentaje: ${prop.percentage}`
+
+
+    div.appendChild(name)
+    div.appendChild(id_battery)
+    div.appendChild(limit)
+    div.appendChild(level)
+    div.appendChild(porcentage)
+
+
+    div.className = 'batteryContent'
+
+    batteries.appendChild(div)
+});

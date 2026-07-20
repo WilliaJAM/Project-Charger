@@ -7,6 +7,7 @@
     <title>Cargador de baterias</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="./font/font.css">
+    <link rel="stylesheet" href="./style/modal_style.css">
 </head>
 
 <body>
@@ -65,9 +66,30 @@
         <button id="unplugTheCharger">Desconectar Cargador</button>
     </div>
 
+    <div>
+        <h3>Información</h3>
+
+        <!-- Botón para abrir modal -->
+        <button class="btn-open" id="openModalBtn">Información baterias</button>
+
+        <!-- Estructura del modal -->
+        <div id="myModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeModalBtn">&times;</span>
+                <h2>Información de las baterias</h2>
+                <!-- Btarias -->
+                <div id="batteries">
+
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 </body>
+<!-- Script principal de la pagina -->
 <script type="module" src="./script.js"></script>
+<!-- Logica que maneja el modal -->
+<script src="./components_Script/modal_script.js"></script>
 
 </html>
