@@ -14,7 +14,7 @@ const arrBateries = [
         'usage': false
     },
     {
-        'battery': new Battery('Duracell', 1),
+        'battery': new Battery('Duracell', 5),
         'usage': false
     },
     {
@@ -26,7 +26,7 @@ const arrBateries = [
         'usage': false
     },
     {
-        'battery': new Battery('PikachuBattery', 1),
+        'battery': new Battery('PikachuBattery', 2),
         'usage': false
     },
 ];
@@ -219,36 +219,42 @@ dischargeBatteries.addEventListener('click', () => {
 
 const batteries = document.getElementById('batteries');
 
-arrBateries.forEach((el) => {
+const btn = document.getElementById('openModalBtn')
+btn.addEventListener('click', () => {
 
-    const prop = el.battery.getInfo
+    batteries.innerHTML = ''
 
-    const div = document.createElement('div');
+    arrBateries.forEach((el) => {
 
-    const name = document.createElement('span');
-    name.textContent = `Nombre de la bateria: ${prop.name}`
+        const {name, percentage} = el.battery.getInfo
 
-    const id_battery = document.createElement('span');
-    id_battery.textContent = `Identificador: ${prop.id_battery}`
+        const div = document.createElement('div');
 
-    const limit = document.createElement('span');
-    limit.textContent = `Limite de bateria: ${prop.limit}`
+        const nameNode = document.createElement('span');
 
-    const level = document.createElement('span');
-    level.textContent = `Nivel actual de la bateria: ${prop.level}`
+        if (name.length > 10) {
+            nameNode.textContent = name.slice(0, 7) + '...'
+        } else {
+            nameNode.textContent = name
+        }
 
-    const porcentage = document.createElement('span');
-    porcentage.textContent = `Porcentaje: ${prop.percentage}`
+        let indicatorClass = ''
 
+        if(percentage >= 70 && percentage <= 100){
+            indicatorClass  = 'full'
+        }
 
-    div.appendChild(name)
-    div.appendChild(id_battery)
-    div.appendChild(limit)
-    div.appendChild(level)
-    div.appendChild(porcentage)
+        if(percentage < 70 && percentage >= 30){
+            indicatorClass = 'mid'
+        }
 
+        if(percentage < 30 && percentage >= 0){
+            indicatorClass = 'empty'
+        }
 
-    div.className = 'batteryContent'
+        div.appendChild(nameNode)
 
-    batteries.appendChild(div)
-});
+        div.className = 'batteryContent ' + indicatorClass
+        batteries.appendChild(div)
+    });
+})

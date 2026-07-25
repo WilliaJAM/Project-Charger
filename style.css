@@ -1,6 +1,6 @@
 body {
     font-family: 'Roboto';
-    background-color: rgb(197,159,108);
+    background-color: rgb(197, 159, 108);
 }
 
 h1 {
@@ -87,37 +87,58 @@ h1 {
     border-radius: 100%;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
 }
+
 /* Incios para mostrar el estado del indicador*/
-.on{
+.on {
     background-color: green;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
 }
 
-.off{
+.off {
     background-color: red;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.556);
 }
 
-.conected{
-    background-color:rgb(59,157,59);
+.conected {
+    background-color: rgb(59, 157, 59);
 
     box-shadow: inset -5px -5px 5px rgb(3, 75, 3);
 }
 
-#batteries{
+#batteries {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    /* Permite saltar a otra fila */
+    gap: 10px;
 }
 
-#batteries > div{
-
-    display: flex;
-    flex-direction: column;
-
+#batteries>div {
     margin: 2px;
     padding: 5px;
 
-    border: 1px solid;
     border-radius: 10px;
+    border: 1px solid; 
 
+    width: 70px;
+    height: 200px;
+
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(10px, 2vw, 18px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.full{
+    background-color: limegreen;
+}
+
+.mid{
+    background-color: yellow;
+}
+
+.empty{
+    background-color: red;
 }

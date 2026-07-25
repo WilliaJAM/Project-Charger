@@ -33,6 +33,11 @@ class Battery {
         }
     }
 
+
+    #claculatePercentage(){
+        return (this.#charge * 100) / this.#levelBatteryLimit
+    }
+
     get getLevelBattery() {
         return this.#charge
     }
@@ -52,7 +57,7 @@ class Battery {
             'id_battery' : this.#id_battery,
             'limit' : this.#levelBatteryLimit,
             'level' : this.#charge,
-            'percentage' : this.#percentage
+            'percentage' : this.#claculatePercentage()
         }
     }
 }
