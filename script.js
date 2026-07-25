@@ -14,7 +14,7 @@ const arrBateries = [
         'usage': false
     },
     {
-        'battery': new Battery('Duracell', 1),
+        'battery': new Battery('Duracell', 5),
         'usage': false
     },
     {
@@ -26,7 +26,7 @@ const arrBateries = [
         'usage': false
     },
     {
-        'battery': new Battery('PikachuBattery', 1),
+        'battery': new Battery('PikachuBattery', 2),
         'usage': false
     },
 ];
@@ -213,3 +213,48 @@ dischargeBatteries.addEventListener('click', () => {
         element.battery.discharge()
     }
 });
+
+
+// Pinta las baterias en la interfaz
+
+const batteries = document.getElementById('batteries');
+
+const btn = document.getElementById('openModalBtn')
+btn.addEventListener('click', () => {
+
+    batteries.innerHTML = ''
+
+    arrBateries.forEach((el) => {
+
+        const {name, percentage} = el.battery.getInfo
+
+        const div = document.createElement('div');
+
+        const nameNode = document.createElement('span');
+
+        if (name.length > 10) {
+            nameNode.textContent = name.slice(0, 7) + '...'
+        } else {
+            nameNode.textContent = name
+        }
+
+        let indicatorClass = ''
+
+        if(percentage >= 70 && percentage <= 100){
+            indicatorClass  = 'full'
+        }
+
+        if(percentage < 70 && percentage >= 30){
+            indicatorClass = 'mid'
+        }
+
+        if(percentage < 30 && percentage >= 0){
+            indicatorClass = 'empty'
+        }
+
+        div.appendChild(nameNode)
+
+        div.className = 'batteryContent ' + indicatorClass
+        batteries.appendChild(div)
+    });
+})
