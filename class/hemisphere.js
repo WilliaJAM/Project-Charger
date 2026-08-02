@@ -29,29 +29,29 @@ class Hemisphere {
         }
     }
 
-    electricityLine(){
-        if(this.#conectedSlotOne && this.#conectedSlotTwo){
+    electricityLine() {
+        if (this.#conectedSlotOne && this.#conectedSlotTwo) {
             this.#chargeTheBattery()
-        }else{
+        } else {
             console.warn('Falta conectar unas baterias.');
         }
         //Caso en el que solo tengo una bateria conectada.
     }
 
-    disconnectTheBatteryOne(){
-        if(this.#conectedSlotOne){
+    disconnectTheBatteryOne() {
+        if (this.#conectedSlotOne) {
             this.#batteryOne = null
             this.#conectedSlotOne = false
-        }else{
+        } else {
             throw new Error('No hay bateria en este hemisferio.')
         }
     }
 
-    disconnectTheBatteryTwo(){
-        if(this.#conectedSlotTwo){
+    disconnectTheBatteryTwo() {
+        if (this.#conectedSlotTwo) {
             this.#batteryTwo = null
             this.#conectedSlotTwo = false
-        }else{
+        } else {
             throw new Error('No hay bateria en este hemisferio.')
         }
     }
@@ -73,38 +73,38 @@ class Hemisphere {
         }
     }
 
-    get getBatteries(){
+    get getBatteries() {
         return {
-            'batteryOne' : this.#batteryOne,
-            'batteryTwo' : this.#batteryTwo
+            'batteryOne': this.#batteryOne,
+            'batteryTwo': this.#batteryTwo
         }
     }
 
     //Setters methods
     //Hacer validación para recibir una bateria y no cualquier cosa
     set setBatteryOne(battery) {
-        if(this.#batteryOne != null){
+        if (this.#batteryOne != null) {
             console.warn('Ya hay una bateria conectada en el slot #1, desconectala!')
-        }else{
-            if (battery instanceof Battery) {
-            this.#batteryOne = battery
-            this.#conectedSlotOne = true
         } else {
-            throw new Error('Slot uno, no es una bateria')
-        }
+            if (battery instanceof Battery) {
+                this.#batteryOne = battery
+                this.#conectedSlotOne = true
+            } else {
+                throw new Error('Slot uno, no es una bateria')
+            }
         }
     }
 
     set setBatteryTwo(battery) {
-        if(this.#batteryTwo != null){
+        if (this.#batteryTwo != null) {
             console.warn('Ya hay una bateria conectada en el slot #2, desconectala!')
-        }else{
-            if (battery instanceof Battery) {
-            this.#batteryTwo = battery
-            this.#conectedSlotTwo = true
         } else {
-            throw new Error('Slot dos, no es una bateria')
-        }
+            if (battery instanceof Battery) {
+                this.#batteryTwo = battery
+                this.#conectedSlotTwo = true
+            } else {
+                throw new Error('Slot dos, no es una bateria')
+            }
         }
     }
 }
