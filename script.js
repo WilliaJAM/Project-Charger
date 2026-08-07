@@ -6,11 +6,11 @@ import { Charger } from "./class/charger.js"
 //ALmacena las baterias
 const arrBateries = [
     {
-        'battery': new Battery('VATRA', 1),
+        'battery': new Battery('VARTA', 1),
         'usage': false,
     },
     {
-        'battery': new Battery('VATRA', 1),
+        'battery': new Battery('VARTA', 1),
         'usage': false
     },
     {
@@ -117,21 +117,29 @@ putTheBatteries.addEventListener('click', () => {
 
         const selectedHemisphere = document.querySelectorAll('.' + key);
 
-        //Establecemos las batarias en su ubicación
+        //Establecemos las baterias en su ubicación
         hemisphere.setBatteryOne = batteryOne.battery;
         hemisphere.setBatteryTwo = batteryTwo.battery;
 
         //Restablece la clase en su estado inicial
-        const className = key + ' slots conected'
+        const className = key + ' slots conected verticalText'
 
         //Cambiamos su clase y se aplica el estilo
-        selectedHemisphere[0].className = className
-        selectedHemisphere[1].className = className
+        const [selectedHemisphereOne, selectedHemisphereTwo] = selectedHemisphere;
+
+        selectedHemisphereOne.className = className
+        verticalText(selectedHemisphereOne, batteryOne.battery.getBatteryName)
+
+
+        selectedHemisphereTwo.className = className
+        verticalText(selectedHemisphereTwo, batteryTwo.battery.getBatteryName)
 
         batteryOne.usage = true
         batteryTwo.usage = true
 
+        //Muestra la conexión del cargador y las baterias.
         indicators()
+        //Ejecuta el metodo para cargar  las baterias
         zapdosCharger.electricCurrentFlow()
 
         return
@@ -166,9 +174,14 @@ disconnectTheBatteries.addEventListener('click', () => {
 
     //Valida si ambas estan conectadas.
     if (hemisphere.getconnectedBateries['conectedSlotOne'] && hemisphere.getconnectedBateries['conectedSlotTwo']) {
+
+
         //Muestra la desconexción de forma visual
-        selectedHemisphere[0].className = className
-        selectedHemisphere[1].className = className
+        const [selectedHemisphereOne, selectedHemisphereTwo] = selectedHemisphere;
+        selectedHemisphereOne.className = className
+        selectedHemisphereOne.textContent = ''
+        selectedHemisphereTwo.className = className
+        selectedHemisphereTwo.textContent = ''
 
         for (const key in hemisphere.getBatteries) {
             if (!Object.hasOwn(hemisphere.getBatteries, key)) continue;
@@ -237,12 +250,6 @@ btn.addEventListener('click', () => {
 
         const nameNode = document.createElement('span');
 
-        if (name.length > 10) {
-            nameNode.textContent = name.slice(0, 7) + '...'
-        } else {
-            nameNode.textContent = name
-        }
-
         let indicatorClass = ''
 
         if (percentage >= 70 && percentage <= 100) {
@@ -259,7 +266,9 @@ btn.addEventListener('click', () => {
 
         div.appendChild(nameNode)
 
-        div.className = 'batteryContent ' + indicatorClass
+        div.className = 'batteriesInfo ' + indicatorClass;
+        verticalText(div, name);
+
         batteries.appendChild(div)
     });
 });
@@ -293,3 +302,15 @@ function indicators() {
         };
     };
 };
+
+function verticalText(el, text) {
+
+    let txt = text;
+
+    if (txt.length > 10) {
+        txt = txt.slice(0, 7) + '...';
+    };
+
+    el.textContent = txt;
+    el.className = el.className + ' textAling verticalText';
+}

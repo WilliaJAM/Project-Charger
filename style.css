@@ -53,7 +53,6 @@ h1 {
 }
 
 .hemisphere {
-    /* background-color: red; */
     width: 45%;
     height: 90%;
     margin: 2px;
@@ -101,7 +100,6 @@ h1 {
 
 .conected {
     background-color: rgb(59, 157, 59);
-
     box-shadow: inset -5px -5px 5px rgb(3, 75, 3);
 }
 
@@ -112,33 +110,41 @@ h1 {
     gap: 10px;
 }
 
-#batteries>div {
+.batteriesInfo {
     margin: 2px;
     padding: 5px;
 
     border-radius: 10px;
-    border: 1px solid; 
 
     width: 70px;
     height: 200px;
 
+}
+
+.full {
+    background-color: limegreen;
+    box-shadow: inset -5px -5px 5px rgb(3, 75, 3);
+}
+
+.mid {
+    background-color: yellow;
+    box-shadow: inset -5px -5px 5px rgb(75, 70, 3);
+}
+
+.empty {
+    background-color: red;
+    box-shadow: inset -5px -5px 5px rgb(75, 3, 3);
+
+}
+
+.textAling {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verticalText {
     writing-mode: vertical-rl;
     text-orientation: upright;
     font-size: clamp(10px, 2vw, 18px);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.full{
-    background-color: limegreen;
-}
-
-.mid{
-    background-color: yellow;
-}
-
-.empty{
-    background-color: red;
 }
