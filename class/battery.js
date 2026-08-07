@@ -5,12 +5,13 @@ class Battery {
     #nameBattery
     static #id = 0
     #id_battery
+    #percentage
     constructor(nameBattery, levelBattery) {
         this.#nameBattery = nameBattery
         this.#charge = levelBattery
         this.#id_battery = Battery.#idGenerator()
         this.#levelBatteryLimit = 5
-        this.porcentage = 0
+        this.#percentage = 0
     }
 
     static #idGenerator() {
@@ -27,9 +28,14 @@ class Battery {
         if (this.#charge == 0) {
             console.warn('Bateria descargada.')
         } else {
+            this.#charge = 0
             console.log(this.#charge);
-            this.#charge = this.#charge - this.#charge
         }
+    }
+
+
+    #claculatePercentage(){
+        return (this.#charge * 100) / this.#levelBatteryLimit
     }
 
     get getLevelBattery() {
@@ -43,6 +49,16 @@ class Battery {
     }
     get getId() {
         return this.#id_battery
+    }
+
+    get getInfo(){
+        return {
+            'name' : this.#nameBattery,
+            'id_battery' : this.#id_battery,
+            'limit' : this.#levelBatteryLimit,
+            'level' : this.#charge,
+            'percentage' : this.#claculatePercentage()
+        }
     }
 }
 

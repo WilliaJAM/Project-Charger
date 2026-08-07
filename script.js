@@ -6,15 +6,15 @@ import { Charger } from "./class/charger.js"
 //ALmacena las baterias
 const arrBateries = [
     {
-        'battery': new Battery('VATRA', 1),
+        'battery': new Battery('VARTA', 1),
         'usage': false,
     },
     {
-        'battery': new Battery('VATRA', 1),
+        'battery': new Battery('VARTA', 1),
         'usage': false
     },
     {
-        'battery': new Battery('Duracell', 1),
+        'battery': new Battery('Duracell', 5),
         'usage': false
     },
     {
@@ -26,7 +26,7 @@ const arrBateries = [
         'usage': false
     },
     {
-        'battery': new Battery('PikachuBattery', 1),
+        'battery': new Battery('PikachuBattery', 2),
         'usage': false
     },
 ];
@@ -55,23 +55,24 @@ selectorBateries.forEach((el) => {
 const keysHemisphere = [
     {
         'label': 'Hemisferio #1',
-        'key': 'hemisphereOne'
+        'key': 'hemisphereOne',
+        'indicator': 'indicatorHemisphereOne'
     },
     {
         'label': 'Hemisferio #2',
-        'key': 'hemisphereTwo'
+        'key': 'hemisphereTwo',
+        'indicator': 'indicatorHemisphereTwo'
     },
 ];
 /* Contiene el la clase cargador */
 const zapdosCharger = new Charger('Zapdos Charger');
-/* Obtiene el selector con los dos hemisferios
-ss */
+/* Obtiene el selector con los dos hemisferios*/
 const selectorHemisphere = document.getElementById('hemisphere');
 
 /* Renderiza las opciones en el select */
 keysHemisphere.forEach((el, i) => {
     const op = document.createElement('option');
-    op.value = el.key;
+    op.value = i;
     op.textContent = el.label;
     selectorHemisphere.appendChild(op);
 });
@@ -88,7 +89,9 @@ putTheBatteries.addEventListener('click', () => {
     const batteryOne = arrBateries[indexValueOne];
     const batteryTwo = arrBateries[indexValueTwo];
 
-    const hemisphere = zapdosCharger.getHemispheres[selectorHemisphere.value];
+
+    const { key, indicator } = keysHemisphere[parseInt(selectorHemisphere.value)]
+    const hemisphere = zapdosCharger.getHemispheres[key];
 
     if (indexValueOne == indexValueTwo) {
         alert('Estas ocupando la misma bateria.');
@@ -112,22 +115,31 @@ putTheBatteries.addEventListener('click', () => {
 
     if (!(hemisphere.getconnectedBateries['conectedSlotOne'] && hemisphere.getconnectedBateries['conectedSlotTwo'])) {
 
-        const selectedHemisphere = document.querySelectorAll('.' + selectorHemisphere.value);
+        const selectedHemisphere = document.querySelectorAll('.' + key);
 
-        //Establecemos las batarias en su ubicación
+        //Establecemos las baterias en su ubicación
         hemisphere.setBatteryOne = batteryOne.battery;
         hemisphere.setBatteryTwo = batteryTwo.battery;
 
         //Restablece la clase en su estado inicial
-        const className = selectorHemisphere.value + ' slots conected'
+        const className = key + ' slots conected verticalText'
 
         //Cambiamos su clase y se aplica el estilo
-        selectedHemisphere[0].className = className
-        selectedHemisphere[1].className = className
+        const [selectedHemisphereOne, selectedHemisphereTwo] = selectedHemisphere;
+
+        selectedHemisphereOne.className = className
+        verticalText(selectedHemisphereOne, batteryOne.battery.getBatteryName)
+
+
+        selectedHemisphereTwo.className = className
+        verticalText(selectedHemisphereTwo, batteryTwo.battery.getBatteryName)
 
         batteryOne.usage = true
         batteryTwo.usage = true
 
+        //Muestra la conexión del cargador y las baterias.
+        indicators()
+        //Ejecuta el metodo para cargar  las baterias
         zapdosCharger.electricCurrentFlow()
 
         return
@@ -148,10 +160,12 @@ disconnectTheBatteries.addEventListener('click', () => {
     const batteryTwo = arrBateries[indexValueTwo]
 
 
-    const hemisphere = zapdosCharger.getHemispheres[selectorHemisphere.value];
-    const selectedHemisphere = document.querySelectorAll('.' + selectorHemisphere.value);
+    const { key, indicator } = keysHemisphere[parseInt(selectorHemisphere.value)]
 
-    const className = selectorHemisphere.value + ' slots shadow';
+    const hemisphere = zapdosCharger.getHemispheres[key];
+    const selectedHemisphere = document.querySelectorAll('.' + key);
+
+    const className = key + ' slots shadow';
 
     if (indexValueOne == indexValueTwo) {
         alert('Estas ocupando la misma bateria.');
@@ -159,27 +173,31 @@ disconnectTheBatteries.addEventListener('click', () => {
     };
 
     //Valida si ambas estan conectadas.
-
     if (hemisphere.getconnectedBateries['conectedSlotOne'] && hemisphere.getconnectedBateries['conectedSlotTwo']) {
+
+
         //Muestra la desconexción de forma visual
-        selectedHemisphere[0].className = className
-        selectedHemisphere[1].className = className
+        const [selectedHemisphereOne, selectedHemisphereTwo] = selectedHemisphere;
+        selectedHemisphereOne.className = className
+        selectedHemisphereOne.textContent = ''
+        selectedHemisphereTwo.className = className
+        selectedHemisphereTwo.textContent = ''
 
         for (const key in hemisphere.getBatteries) {
             if (!Object.hasOwn(hemisphere.getBatteries, key)) continue;
 
             const element = hemisphere.getBatteries[key];
 
-            console.log(element.getId);
-
+            // Actualizamos su uso.
             arrBateries.find((el) => {
                 return el.battery.getId === element.getId
             }).usage = false
-
         }
         //Desconexción con el hemisferio
         hemisphere.disconnectTheBatteryOne();
         hemisphere.disconnectTheBatteryTwo();
+        indicators()
+
         return
     } else {
         alert('Este hemisferio esta vacio.')
@@ -188,29 +206,111 @@ disconnectTheBatteries.addEventListener('click', () => {
 
 const plugInTheCharger = document.getElementById('plugInTheCharger');
 plugInTheCharger.addEventListener('click', () => {
-    //Primero establecemos el valor simulando la conexión.
     zapdosCharger.conectTheCharger();
     zapdosCharger.electricCurrentFlow();
+    indicators()
 })
 
 const unplugTheCharger = document.getElementById('unplugTheCharger');
 unplugTheCharger.addEventListener('click', () => {
     //Primero establecemos el valor simulando la conexión.
     zapdosCharger.disconectTheCharger();
+    indicators()
 })
 
 const dischargeBatteries = document.getElementById('dischargeBatteries')
 dischargeBatteries.addEventListener('click', () => {
-    const indexValueOne = parseInt(document.getElementById(selectorBateries[0]).value);
-    const indexValueTwo = parseInt(document.getElementById(selectorBateries[1]).value);
+    for (const element of arrBateries) {
+        if (element.usage) {
+            continue
+        }
 
-    if (arrBateries[indexValueOne].usage && arrBateries[indexValueTwo].usage) {
-        alert('Antes debes desconectar las baterias, si las quieres descargar XD.')
-    } else {
-        const batteryOne = arrBateries[indexValueOne].battery;
-        const batteryTwo = arrBateries[indexValueTwo].battery;
+        if (element.battery.getLevelBattery === 0) {
+            continue
+        }
 
-        batteryOne.discharge()
-        batteryTwo.discharge()
+        element.battery.discharge()
     }
 });
+
+
+// Pinta las baterias en la interfaz
+const batteries = document.getElementById('batteries');
+
+const btn = document.getElementById('openModalBtn')
+btn.addEventListener('click', () => {
+
+    batteries.innerHTML = ''
+
+    arrBateries.forEach((el) => {
+
+        const { name, percentage } = el.battery.getInfo
+
+        const div = document.createElement('div');
+
+        const nameNode = document.createElement('span');
+
+        let indicatorClass = ''
+
+        if (percentage >= 70 && percentage <= 100) {
+            indicatorClass = 'full'
+        }
+
+        if (percentage < 70 && percentage >= 30) {
+            indicatorClass = 'mid'
+        }
+
+        if (percentage < 30 && percentage >= 0) {
+            indicatorClass = 'empty'
+        }
+
+        div.appendChild(nameNode)
+
+        div.className = 'batteriesInfo ' + indicatorClass;
+        verticalText(div, name);
+
+        batteries.appendChild(div)
+    });
+});
+
+function indicators() {
+    const hemispheres = zapdosCharger.getHemispheres;
+
+    if (!zapdosCharger.getConectedChargerValue) {
+        keysHemisphere.forEach((el) => {
+            const indicatorLight = document.getElementById(el.indicator);
+            indicatorLight.className = 'indicator off';
+        });
+        return;
+    };
+
+    for (const key in hemispheres) {
+        if (!Object.hasOwn(hemispheres, key)) continue;
+
+        const element = hemispheres[key];
+
+        const indicatorLight = document.getElementById(keysHemisphere.find((el) => {
+            return el.key == element.getNameHemisphere
+        }).indicator);
+
+        const { conectedSlotOne, conectedSlotTwo } = element.getconnectedBateries;
+
+        if (conectedSlotOne && conectedSlotTwo) {
+            indicatorLight.className = 'indicator on';
+        } else {
+            indicatorLight.className = 'indicator off';
+        };
+    };
+};
+
+function verticalText(el, text) {
+
+    let txt = text;
+
+    if (txt.length > 10) {
+        txt = txt.slice(0, 7) + '...';
+    };
+
+    el.textContent = txt;
+    el.className = el.className + ' textAling verticalText';
+}

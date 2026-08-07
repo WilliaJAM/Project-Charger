@@ -8,7 +8,7 @@ class Charger {
     constructor(nameCharger) {
         this.#name = nameCharger
         this.#hemisphereOne = new Hemisphere('hemisphereOne')
-        this.#hemisphereTwo = new Hemisphere('hemisphereTwo')//Validar que la nomneclatura contenga hemisphere (opcional)
+        this.#hemisphereTwo = new Hemisphere('hemisphereTwo')
         this.#conected = false
     }
 
@@ -28,12 +28,15 @@ class Charger {
         return this.#hemisphereTwo
     }
 
+    get getConectedChargerValue() {
+        return this.#conected
+    }
+
     conectTheCharger() {
         if (this.#conected) {
             throw new Error('Ya esta conectada.')
         }
         this.#conected = true
-        console.log('Conectado');
     }
 
     disconectTheCharger() {
@@ -42,7 +45,6 @@ class Charger {
         }
 
         this.#conected = false
-        console.log('Desconectado.');
     }
 
 

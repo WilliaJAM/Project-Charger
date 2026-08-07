@@ -1,6 +1,6 @@
 body {
     font-family: 'Roboto';
-    background-color: rgb(197,159,108);
+    background-color: rgb(197, 159, 108);
 }
 
 h1 {
@@ -53,7 +53,6 @@ h1 {
 }
 
 .hemisphere {
-    /* background-color: red; */
     width: 45%;
     height: 90%;
     margin: 2px;
@@ -87,19 +86,65 @@ h1 {
     border-radius: 100%;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
 }
+
 /* Incios para mostrar el estado del indicador*/
-.on{
+.on {
     background-color: green;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.43);
 }
 
-.off{
+.off {
     background-color: red;
     box-shadow: inset 3px 3px 4px rgba(255, 255, 255, 0.556);
 }
 
-.conected{
-    background-color:rgb(59,157,59);
-
+.conected {
+    background-color: rgb(59, 157, 59);
     box-shadow: inset -5px -5px 5px rgb(3, 75, 3);
+}
+
+#batteries {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite saltar a otra fila */
+    gap: 10px;
+}
+
+.batteriesInfo {
+    margin: 2px;
+    padding: 5px;
+
+    border-radius: 10px;
+
+    width: 70px;
+    height: 200px;
+
+}
+
+.full {
+    background-color: limegreen;
+    box-shadow: inset -5px -5px 5px rgb(3, 75, 3);
+}
+
+.mid {
+    background-color: yellow;
+    box-shadow: inset -5px -5px 5px rgb(75, 70, 3);
+}
+
+.empty {
+    background-color: red;
+    box-shadow: inset -5px -5px 5px rgb(75, 3, 3);
+
+}
+
+.textAling {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verticalText {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(10px, 2vw, 18px);
 }
